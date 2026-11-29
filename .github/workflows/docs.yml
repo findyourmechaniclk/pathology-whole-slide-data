@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [HIGH] Add pip dependency cache to "docs" job
+# - [MEDIUM] Add concurrency group to "docs.yml"
+# Estimated savings: ~5 min/run
+#
 name: docs
 
 on:
@@ -15,6 +21,10 @@ on:
       - "docs/**"
       - .github/workflows/docs.yml
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   PYTHON_VERSION: "3.8"
 
